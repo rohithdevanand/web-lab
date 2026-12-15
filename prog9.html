@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>experiment 09</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        p, ul {
+            font-size: 18px;
+        }
+
+        .animated-div {
+            width: 100px;
+            height: 100px;
+            background-color: lightblue;
+            margin: 10px 0;
+        }
+    </style>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $("#appendParagraph").click(function () {
+                $("p").append("this is the new content added to the paragraph");
+            });
+
+            $("#appendList").click(function () {
+                $("ul").append("<li>New item added to the list</li>");
+            });
+
+            $("#animatedDiv").click(function () {
+                $(".animated-div").animate(
+                    { width: "200px", height: "200px" },
+                    1000,
+                    function () {
+                        $(this).css("background-color", "coral");
+                    }
+                );
+            });
+        });
+    </script>
+</head>
+
+<body>
+    <h2>jquery animator and collection manipulation</h2>
+    <p>this is an initial paragraph</p>
+    <button id="appendParagraph">Append content to paragraph</button>
+
+    <ul>
+        <li>Item 1</li>
+        <li>Item 2</li>
+    </ul>
+    <button id="appendList">Append content to list</button>
+
+    <div class="animated-div"></div>
+    <button id="animatedDiv">Animate and change color</button>
+</body>
+
+</html>
